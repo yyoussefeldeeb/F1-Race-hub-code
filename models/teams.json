@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Red Bull Racing",
+    "origin": "Austria",
+    "drivers": ["Max Verstappen", "Sergio Perez"],
+    "stats": {
+      "points": 600,
+      "wins": 18,
+      "podiums": 25
+    }
+  },
+  {
+    "id": 2,
+    "name": "Mercedes",
+    "origin": "Germany",
+    "drivers": ["Lewis Hamilton", "George Russell"],
+    "stats": {
+      "points": 500,
+      "wins": 12,
+      "podiums": 22
+    }
+  },
+  {
+    "id": 3,
+    "name": "Ferrari",
+    "origin": "Italy",
+    "drivers": ["Charles Leclerc", "Carlos Sainz"],
+    "stats": {
+      "points": 450,
+      "wins": 8,
+      "podiums": 18
+    }
+  },
+  {
+    "id": 4,
+    "name": "McLaren",
+    "origin": "United Kingdom",
+    "drivers": ["Lando Norris", "Oscar Piastri"],
+    "stats": {
+      "points": 350,
+      "wins": 3,
+      "podiums": 12
+    }
+  },
+  {
+    "id": 5,
+    "name": "Aston Martin",
+    "origin": "United Kingdom",
+    "drivers": ["Fernando Alonso", "Lance Stroll"],
+    "stats": {
+      "points": 280,
+      "wins": 1,
+      "podiums": 8
+    }
+  }
+]

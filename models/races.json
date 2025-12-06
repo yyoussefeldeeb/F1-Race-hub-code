@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Bahrain Grand Prix",
+    "location": "Bahrain",
+    "date": "2024-03-02",
+    "status": "completed",
+    "winner": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "laps": 57
+  },
+  {
+    "id": 2,
+    "name": "Saudi Arabian Grand Prix",
+    "location": "Saudi Arabia",
+    "date": "2024-03-09",
+    "status": "completed",
+    "winner": "Lewis Hamilton",
+    "team": "Mercedes",
+    "laps": 50
+  },
+  {
+    "id": 3,
+    "name": "Australian Grand Prix",
+    "location": "Australia",
+    "date": "2024-03-24",
+    "status": "completed",
+    "winner": "Charles Leclerc",
+    "team": "Ferrari",
+    "laps": 58
+  },
+  {
+    "id": 4,
+    "name": "Japanese Grand Prix",
+    "location": "Japan",
+    "date": "2024-04-07",
+    "status": "upcoming",
+    "winner": null,
+    "team": null,
+    "laps": null
+  },
+  {
+    "id": 5,
+    "name": "Chinese Grand Prix",
+    "location": "China",
+    "date": "2024-04-21",
+    "status": "upcoming",
+    "winner": null,
+    "team": null,
+    "laps": null
+  },
+  {
+    "id": 6,
+    "name": "Miami Grand Prix",
+    "location": "USA",
+    "date": "2024-05-05",
+    "status": "upcoming",
+    "winner": null,
+    "team": null,
+    "laps": null
+  }
+]

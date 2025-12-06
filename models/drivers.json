@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "biography": "Dutch racing driver",
+    "seasonStats": {
+      "points": 575,
+      "wins": 15,
+      "podiums": 18
+    },
+    "careerStats": {
+      "totalRaces": 250,
+      "totalWins": 50,
+      "championships": 3
+    }
+  },
+  {
+    "id": 2,
+    "name": "Lewis Hamilton",
+    "team": "Mercedes",
+    "biography": "British racing driver",
+    "seasonStats": {
+      "points": 450,
+      "wins": 10,
+      "podiums": 15
+    },
+    "careerStats": {
+      "totalRaces": 350,
+      "totalWins": 103,
+      "championships": 7
+    }
+  },
+  {
+    "id": 3,
+    "name": "Carlos Sainz",
+    "team": "Ferrari",
+    "biography": "Spanish racing driver",
+    "seasonStats": {
+      "points": 380,
+      "wins": 5,
+      "podiums": 12
+    },
+    "careerStats": {
+      "totalRaces": 280,
+      "totalWins": 5,
+      "championships": 0
+    }
+  },
+  {
+    "id": 4,
+    "name": "Charles Leclerc",
+    "team": "Ferrari",
+    "biography": "Monegasque racing driver",
+    "seasonStats": {
+      "points": 410,
+      "wins": 8,
+      "podiums": 14
+    },
+    "careerStats": {
+      "totalRaces": 120,
+      "totalWins": 5,
+      "championships": 0
+    }
+  },
+  {
+    "id": 5,
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "biography": "British racing driver",
+    "seasonStats": {
+      "points": 320,
+      "wins": 3,
+      "podiums": 9
+    },
+    "careerStats": {
+      "totalRaces": 95,
+      "totalWins": 0,
+      "championships": 0
+    }
+  }
+]
