@@ -1,5 +1,7 @@
 const { app } = require('./index');
-const { db, createUserTable, createRaceTable, createDriverTable, createTeamTable, createFavoritesTable } = require('./db');
+const { db, createUserTable, createRaceTable, createDriverTable, createTeamTable, createFavoritesTable, createNewsTable, createCommentsTable, createFavoriteTeamsTable } = require('./db');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 
@@ -25,6 +27,18 @@ db.serialize(() => {
     if (err) console.error('Error creating favorites table:', err.message);
   });
 
+  db.run(createNewsTable, (err) => {
+    if (err) console.error('Error creating news table:', err.message);
+  });
+
+  db.run(createCommentsTable, (err) => {
+    if (err) console.error('Error creating comments table:', err.message);
+  });
+
+  db.run(createFavoriteTeamsTable, (err) => {
+    if (err) console.error('Error creating favorite_teams table:', err.message);
+  });
+
   // insert data if tables empty
   db.get('SELECT COUNT(*) as count FROM drivers', (err, row) => {
     if (row.count === 0) {
@@ -45,19 +59,15 @@ db.serialize(() => {
 
   db.get('SELECT COUNT(*) as count FROM races', (err, row) => {
     if (row.count === 0) {
-      const races = [
-        ['Bahrain Grand Prix', 'Bahrain', '2024-03-02', 'completed', 'Max Verstappen', 'Red Bull Racing', 57],
-        ['Saudi Arabian Grand Prix', 'Saudi Arabia', '2024-03-09', 'completed', 'Lewis Hamilton', 'Mercedes', 50],
-        ['Australian Grand Prix', 'Australia', '2024-03-24', 'completed', 'Charles Leclerc', 'Ferrari', 58],
-        ['Japanese Grand Prix', 'Japan', '2024-04-07', 'upcoming', null, null, null],
-        ['Chinese Grand Prix', 'China', '2024-04-21', 'upcoming', null, null, null],
-        ['Miami Grand Prix', 'USA', '2024-05-05', 'upcoming', null, null, null]
-      ];
-
-      races.forEach(race => {
-        const query = `INSERT INTO races (name, location, date, status, winner, team, laps) VALUES (?,?,?,?,?,?,?)`;
-        db.run(query, race);
-      });
+      try {
+        const racesData = JSON.parse(fs.readFileSync(path.join(__dirname, 'models', 'races.json'), 'utf-8'));
+        racesData.forEach(race => {
+          const query = `INSERT INTO races (name, location, circuit, date, status, winner, team, laps) VALUES (?,?,?,?,?,?,?,?)`;
+          db.run(query, [race.name, race.location, race.circuit, race.date, race.status, race.winner, race.team, race.laps]);
+        });
+      } catch (e) {
+        console.error('Error loading races:', e.message);
+      }
     }
   });
 
@@ -74,6 +84,21 @@ db.serialize(() => {
       teams.forEach(team => {
         const query = `INSERT INTO teams (name, origin, points, wins, podiums) VALUES (?,?,?,?,?)`;
         db.run(query, team);
+      });
+    }
+  });
+
+  db.get('SELECT COUNT(*) as count FROM news', (err, row) => {
+    if (row.count === 0) {
+      const news = [
+        ['Verstappen wins historic title', 'Max Verstappen has secured his third consecutive championship with a dominant performance', 'F1 Staff', new Date().toISOString()],
+        ['Ferrari announces driver lineup', 'Ferrari has confirmed its driver lineup for the upcoming season', 'F1 Staff', new Date().toISOString()],
+        ['New circuit approved for 2025', 'A new Formula 1 circuit has been approved and will join the calendar next season', 'F1 Staff', new Date().toISOString()]
+      ];
+
+      news.forEach(article => {
+        const query = `INSERT INTO news (title, content, author, createdAt) VALUES (?,?,?,?)`;
+        db.run(query, article);
       });
     }
   });

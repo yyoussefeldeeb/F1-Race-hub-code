@@ -1,4 +1,4 @@
-const db = require('../db');
+const { db } = require('../db');
 
 // get all races
 function getRaces(req, res) {

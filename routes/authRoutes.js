@@ -1,13 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const { signup, login, logout } = require('../controllers/authController');
-const { validateSignup, validateLogin, handleValidationErrors } = require('../validators/validators');
 
 // signup route
-router.post('/signup', validateSignup, handleValidationErrors, signup);
+router.post('/signup', signup);
 
 // login route
-router.post('/login', validateLogin, handleValidationErrors, login);
+router.post('/login', login);
 
 // logout route
 router.post('/logout', logout);

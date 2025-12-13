@@ -5,19 +5,22 @@ const createUserTable = `CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT,
   email TEXT UNIQUE,
-  password TEXT
+  password TEXT,
+  isAdmin INTEGER DEFAULT 0
 )`;
 
 const createRaceTable = `CREATE TABLE IF NOT EXISTS races (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT,
   location TEXT,
+  circuit TEXT,
   date TEXT,
   status TEXT,
   winner TEXT,
   team TEXT,
   laps INTEGER
 )`;
+
 
 const createDriverTable = `CREATE TABLE IF NOT EXISTS drivers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,11 +52,40 @@ const createFavoritesTable = `CREATE TABLE IF NOT EXISTS user_favorites (
   FOREIGN KEY (driver_id) REFERENCES drivers(id)
 )`;
 
+const createNewsTable = `CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT,
+  content TEXT,
+  author TEXT,
+  createdAt TEXT
+)`;
+
+const createCommentsTable = `CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  newsId INTEGER,
+  userId INTEGER,
+  comment TEXT,
+  createdAt TEXT,
+  FOREIGN KEY (newsId) REFERENCES news(id),
+  FOREIGN KEY (userId) REFERENCES users(id)
+)`;
+
+const createFavoriteTeamsTable = `CREATE TABLE IF NOT EXISTS favorite_teams (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  team_id INTEGER,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (team_id) REFERENCES teams(id)
+)`;
+
 module.exports = {
   db,
   createUserTable,
   createRaceTable,
   createDriverTable,
   createTeamTable,
-  createFavoritesTable
+  createFavoritesTable,
+  createNewsTable,
+  createCommentsTable,
+  createFavoriteTeamsTable
 };

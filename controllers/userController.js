@@ -1,14 +1,14 @@
-const db = require('../db');
+const { db } = require('../db');
 
 // get user profile
 function getUser(req, res) {
-  const userId = req.cookies.userId;
+  const userId = req.userId;
 
   if (!userId) {
     return res.status(401).json({ error: 'Not authenticated' });
   }
 
-  const query = `SELECT id, name, email FROM users WHERE id = ?`;
+  const query = `SELECT id, name, email, isAdmin FROM users WHERE id = ?`;
   db.get(query, [userId], (err, user) => {
     if (err) {
       return res.status(500).json({ error: 'Database error' });
@@ -18,7 +18,7 @@ function getUser(req, res) {
       return res.status(404).json({ error: 'User not found' });
     }
 
-    // get favorites
+    // get favorite drivers
     const favQuery = `SELECT driver_id FROM user_favorites WHERE user_id = ?`;
     db.all(favQuery, [userId], (err, favorites) => {
       if (err) {
@@ -26,11 +26,23 @@ function getUser(req, res) {
       }
 
       const favList = favorites.map(f => f.driver_id);
-      res.status(200).json({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        favorites: favList
+      
+      // get favorite teams
+      const teamQuery = `SELECT team_id FROM favorite_teams WHERE user_id = ?`;
+      db.all(teamQuery, [userId], (err, favoriteTeams) => {
+        if (err) {
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        const favTeamList = favoriteTeams.map(t => t.team_id);
+        res.status(200).json({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          isAdmin: user.isAdmin,
+          favorites: favList,
+          favoriteTeams: favTeamList
+        });
       });
     });
   });
@@ -76,7 +88,7 @@ function deleteUser(req, res) {
 
 // add favorite driver
 function addFavorite(req, res) {
-  const userId = req.cookies.userId;
+  const userId = req.userId;
   const driverId = req.params.id;
 
   if (!userId) {
@@ -98,7 +110,7 @@ function addFavorite(req, res) {
 
 // remove favorite driver
 function removeFavorite(req, res) {
-  const userId = req.cookies.userId;
+  const userId = req.userId;
   const driverId = req.params.id;
 
   if (!userId) {
@@ -115,4 +127,45 @@ function removeFavorite(req, res) {
   });
 }
 
-module.exports = { getUser, updateUser, deleteUser, addFavorite, removeFavorite };
+// add favorite team
+function addFavoriteTeam(req, res) {
+  const userId = req.userId;
+  const teamId = req.params.id;
+
+  if (!userId) {
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
+
+  const query = `INSERT INTO favorite_teams (user_id, team_id) VALUES (?,?)`;
+  db.run(query, [userId, teamId], (err) => {
+    if (err) {
+      if (err.message.includes('UNIQUE')) {
+        return res.status(400).json({ error: 'Team already in favorites' });
+      }
+      return res.status(500).json({ error: 'Database error' });
+    }
+
+    res.status(200).json({ message: 'Team added to favorites', teamId: teamId });
+  });
+}
+
+// remove favorite team
+function removeFavoriteTeam(req, res) {
+  const userId = req.userId;
+  const teamId = req.params.id;
+
+  if (!userId) {
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
+
+  const query = `DELETE FROM favorite_teams WHERE user_id = ? AND team_id = ?`;
+  db.run(query, [userId, teamId], (err) => {
+    if (err) {
+      return res.status(500).json({ error: 'Database error' });
+    }
+
+    res.status(200).json({ message: 'Team removed from favorites' });
+  });
+}
+
+module.exports = { getUser, updateUser, deleteUser, addFavorite, removeFavorite, addFavoriteTeam, removeFavoriteTeam };
